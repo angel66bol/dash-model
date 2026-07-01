@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -68,6 +67,38 @@
     z-index:1;
   }
   .btn-exportar:hover{ transform:translateY(-2px); box-shadow:0 6px 14px rgba(212,165,116,0.4); }
+
+  /* ACLARACIONES / DEFINICIONES */
+  .aclaraciones{
+    background:var(--blanco);
+    border:1px solid #e7ece9;
+    border-left:4px solid var(--dorado);
+    border-radius:10px;
+    padding:18px 22px;
+    margin-top:22px;
+  }
+  .aclaraciones h4{
+    font-size:13.5px;
+    color:var(--verde-profundo);
+    text-transform:uppercase;
+    letter-spacing:.4px;
+    margin-bottom:10px;
+  }
+  .aclaraciones ul{ list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .aclaraciones li{
+    font-size:12.5px;
+    color:var(--gris-texto);
+    line-height:1.5;
+    padding-left:14px;
+    position:relative;
+  }
+  .aclaraciones li::before{
+    content:"•";
+    color:var(--dorado);
+    position:absolute;
+    left:0;
+  }
+  .aclaraciones li b{ color:var(--verde-profundo); }
 
   /* AVISO DATASET DE PRUEBA */
   .aviso{
@@ -251,7 +282,7 @@
   </header>
 
   <div class="aviso">
-    ⚠️ <div><b>Dataset de prueba:</b> este reporte se generó con una muestra de 25 registros del SIMAT (carga del 30 jun – 1 jul 2026) para validar el diseño del dashboard. Las cifras se actualizarán cuando se disponga del corte oficial completo.</div>
+    ⚠️ <div><b>Dataset de prueba:</b> este reporte se generó con una muestra de 39 registros del SIMAT, corte al 01/07/2026, para validar el diseño del dashboard. Se tiene contemplado un total de 66 registros en el sistema, de los cuales 39 corresponden a convenios hasta la fecha y hora de corte de las 6:30 de hoy. Las cifras se actualizarán cuando se disponga del corte oficial completo.</div>
   </div>
 
   <!-- FILA 1 KPI: GENERALES -->
@@ -261,7 +292,7 @@
       <div class="kpi-icono">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12h6M9 16h6M9 8h6M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>
       </div>
-      <div class="kpi-valor">25</div>
+      <div class="kpi-valor">39</div>
       <div class="kpi-etiqueta">Total de Convenios / Acuerdos</div>
       <div class="kpi-sub">Registrados en SIMAT</div>
     </div>
@@ -270,16 +301,16 @@
       <div class="kpi-icono">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
       </div>
-      <div class="kpi-valor">88,0%</div>
+      <div class="kpi-valor">92,3%</div>
       <div class="kpi-etiqueta">% Convenios en Estado Activo</div>
-      <div class="kpi-sub">22 de 25 convenios</div>
+      <div class="kpi-sub">36 de 39 convenios</div>
     </div>
     <div class="kpi-card kpi-top">
       <svg class="deco" width="90" height="90" viewBox="0 0 90 90"><circle cx="90" cy="0" r="70" fill="rgba(255,255,255,0.08)"/></svg>
       <div class="kpi-icono">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1"/></svg>
       </div>
-      <div class="kpi-valor">7</div>
+      <div class="kpi-valor">8</div>
       <div class="kpi-etiqueta">Instituciones Responsables Involucradas</div>
       <div class="kpi-sub">Ministerios con convenios registrados</div>
     </div>
@@ -292,27 +323,27 @@
       <div class="kpi-icono">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 8v4l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
       </div>
-      <div class="kpi-valor">12,0%</div>
+      <div class="kpi-valor">7,7%</div>
       <div class="kpi-etiqueta">% Convenios en Estado Atendido</div>
-      <div class="kpi-sub">3 de 25 convenios (100% Min. de Defensa)</div>
+      <div class="kpi-sub">3 de 39 convenios (100% Min. de Defensa)</div>
     </div>
     <div class="kpi-card kpi-bottom">
       <svg class="deco" width="90" height="90" viewBox="0 0 90 90"><circle cx="90" cy="0" r="70" fill="rgba(255,255,255,0.06)"/></svg>
       <div class="kpi-icono">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M16 3v4M8 3v4M3 9h18M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg>
       </div>
-      <div class="kpi-valor">36,0%</div>
+      <div class="kpi-valor">56,4%</div>
       <div class="kpi-etiqueta">% con Fecha de Firma Registrada</div>
-      <div class="kpi-sub">9 de 25 convenios</div>
+      <div class="kpi-sub">22 de 39 convenios</div>
     </div>
     <div class="kpi-card kpi-bottom">
       <svg class="deco" width="90" height="90" viewBox="0 0 90 90"><circle cx="90" cy="0" r="70" fill="rgba(255,255,255,0.06)"/></svg>
       <div class="kpi-icono">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21c-4-4.5-7-8-7-11a7 7 0 0 1 14 0c0 3-3 6.5-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
       </div>
-      <div class="kpi-valor">36,0%</div>
+      <div class="kpi-valor">56,4%</div>
       <div class="kpi-etiqueta">% con Lugar de Firma Registrado</div>
-      <div class="kpi-sub">9 de 25 convenios</div>
+      <div class="kpi-sub">22 de 39 convenios</div>
     </div>
   </div>
 
@@ -384,11 +415,23 @@
     </div>
   </div>
 
+  <div class="aclaraciones">
+    <h4>Aclaraciones y definiciones</h4>
+    <ul>
+      <li><b>Estado Activo:</b> se refiere a convenios que aún no han sido atendidos.</li>
+      <li><b>Estado Atendido:</b> se refiere a convenios que están en estado de avance y han sido atendidos por la entidad.</li>
+      <li><b>Fecha de Firma Registrada:</b> convenios que cuentan con acta y fecha de firma del convenio.</li>
+      <li><b>Lugar de Firma Registrado:</b> convenios que cuentan con descripción del lugar de firma.</li>
+      <li><b>Convenios Sin Detalle:</b> la entidad encargada no registró el tipo de convenio.</li>
+    </ul>
+  </div>
+
   <footer>
-    Fuente: SIMAT — Sistema de Monitoreo de Acuerdos y Convenios · Muestra cargada 30 jun – 1 jul 2026 (25 registros) ·
+    Fuente: SIMAT — Sistema de Monitoreo de Acuerdos y Convenios · Corte SIMAT al 01/07/2026 (39 registros) ·
     <b>CENGOB</b> — Centro de Gobierno, Bolivia
   </footer>
 </div>
+
 
 <script>
 const paleta = {
@@ -404,10 +447,10 @@ const fmtPct = v => v.toLocaleString('es-BO',{minimumFractionDigits:1,maximumFra
 new Chart(document.getElementById('chartInstitucion'), {
   type:'bar',
   data:{
-    labels:['Min. de la Presidencia','Min. de Gobierno','Min. de Defensa','Min. de Minería y Metalurgia','Min. de Educación','Min. de Trabajo','Min. de Hidrocarburos y Energías'],
+    labels:['Min. de la Presidencia','Min. de Gobierno','Min. de Defensa','Min. de Minería y Metalurgia','Min. de Educación','Min. de Trabajo','Min. de Hidrocarburos y Energías','Min. de Planificación del Desarrollo y M.A.'],
     datasets:[{
       label:'Convenios',
-      data:[6,6,4,4,3,1,1],
+      data:[17,8,4,4,3,1,1,1],
       backgroundColor:paleta.turquesaOsc,
       borderRadius:5,
       maxBarThickness:26
@@ -429,7 +472,7 @@ new Chart(document.getElementById('chartEstado'), {
   data:{
     labels:['Activo','Atendido'],
     datasets:[{
-      data:[22,3],
+      data:[36,3],
       backgroundColor:[paleta.turquesa, paleta.dorado],
       borderWidth:2, borderColor:'#fff'
     }]
@@ -439,7 +482,7 @@ new Chart(document.getElementById('chartEstado'), {
     cutout:'62%',
     plugins:{
       legend:{ position:'bottom', labels:{ boxWidth:12, font:{size:12} } },
-      tooltip:{ callbacks:{ label:c=>` ${c.label}: ${c.parsed} (${fmtPct(c.parsed/25*100)})` } }
+      tooltip:{ callbacks:{ label:c=>` ${c.label}: ${c.parsed} (${fmtPct(c.parsed/39*100)})` } }
     }
   }
 });
@@ -451,7 +494,7 @@ new Chart(document.getElementById('chartTipo'), {
     labels:['Sin detalle','Acuerdo escrito','Convenio de cooperación/financiación','Coordinación'],
     datasets:[{
       label:'Convenios',
-      data:[16,7,1,1],
+      data:[17,20,1,1],
       backgroundColor:[paleta.gris, paleta.verde, paleta.dorado, paleta.turquesaOsc],
       borderRadius:5,
       maxBarThickness:44
@@ -470,10 +513,10 @@ new Chart(document.getElementById('chartTipo'), {
 new Chart(document.getElementById('chartInstEstado'), {
   type:'bar',
   data:{
-    labels:['Presidencia','Gobierno','Defensa','Minería y Met.','Educación','Trabajo','Hidrocarburos'],
+    labels:['Presidencia','Gobierno','Defensa','Minería y Met.','Educación','Trabajo','Hidrocarburos','Planif. Desarrollo y M.A.'],
     datasets:[
-      { label:'Activo', data:[6,6,1,4,3,1,1], backgroundColor:paleta.turquesa, borderRadius:4 },
-      { label:'Atendido', data:[0,0,3,0,0,0,0], backgroundColor:paleta.dorado, borderRadius:4 }
+      { label:'Activo', data:[17,8,1,4,3,1,1,1], backgroundColor:paleta.turquesa, borderRadius:4 },
+      { label:'Atendido', data:[0,0,3,0,0,0,0,0], backgroundColor:paleta.dorado, borderRadius:4 }
     ]
   },
   options:{
@@ -488,7 +531,7 @@ new Chart(document.getElementById('chartInstEstado'), {
 
 
 // --- Datos completos de convenios (segmentador) ---
-const convenios = [{"n": 1, "institucion": "Ministerio de Trabajo", "descripcion": "Acuerdo entre la Confederación General de Trabajadores Fabriles de Bolivia y el Ministerio de Trabajo, Empleo y Previsión Social.", "tipo": "Sin detalle", "actorDemandante": "Confederación General de Trabajadores Fabriles de Bolivia", "actorDemandado": "Ministerio de Trabajo, Empleo y Previsión Social", "estado": "activo", "fechaConvenio": "12/06/2026"}, {"n": 2, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre el Gobierno Municipal de Colomi y el Viceministerio de Tierras y Autonomías sobre límites territoriales, temas agrarios y áreas protegidas.", "tipo": "Acuerdo escrito", "actorDemandante": "Gobierno Municipal de Colomi", "actorDemandado": "Viceministerio de Tierras - Viceministerio de Autonomías (Dirección General de Organización Territorial)", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 3, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo entre la COB y el Ministerio de Gobierno con compromisos a cumplir en un plazo determinado.", "tipo": "Convenio de cooperación/financiación", "actorDemandante": "COB - Central Obrera Boliviana", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "01/06/2026"}, {"n": 4, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre la Comunidad Agrícola Cayimbaya (Sector Illimani) y el Ministerio de la Presidencia sobre integración vial, reunión con el GADLP, fortalecimiento agrícola y desarrollo de La Paz.", "tipo": "Acuerdo escrito", "actorDemandante": "Representantes de la Comunidad Agrícola y Andina Cayimbaya (Sector Illimani) - Central Agraria", "actorDemandado": "Ministerio de la Presidencia", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 5, "institucion": "Ministerio de Educación", "descripcion": "Acuerdo entre la CTEUB y el Ministerio de Educación: mayor presupuesto y horas/ítems docentes, no a la descentralización, respeto al Escalafón, incremento salarial, nueva ley de educación, revisión de decretos, ascensos de categoría y jubilación digna.", "tipo": "Sin detalle", "actorDemandante": "CTEUB", "actorDemandado": "Ministerio de Educación", "estado": "activo", "fechaConvenio": "16/05/2026"}, {"n": 6, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo entre familiares de las víctimas del accidente aéreo del Hercules C-130 y la FAB para el resarcimiento de daños.", "tipo": "Sin detalle", "actorDemandante": "Familiares de los fallecidos y heridos del accidente aéreo del Hercules C-130", "actorDemandado": "Fuerza Aérea Boliviana", "estado": "atendido", "fechaConvenio": "09/03/2026"}, {"n": 7, "institucion": "Ministerio de la Presidencia", "descripcion": "Reunión con autoridades municipales sobre demandas de infraestructura vial, salud, educación y sistemas de riego.", "tipo": "Acuerdo escrito", "actorDemandante": "Autoridades municipales de la Provincia Inquisivi y dirigentes de organizaciones sociales agrarias", "actorDemandado": "Ministerio de la Presidencia", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 8, "institucion": "Ministerio de Educación", "descripcion": "Acuerdo entre la CONMERB y el Ministerio de Educación: fuero sindical, subsidio de zona, bono de gestión educativa, creación de ítems docentes, salario diferenciado y mesas técnicas de trabajo.", "tipo": "Sin detalle", "actorDemandante": "CONMERB", "actorDemandado": "Ministerio de Educación", "estado": "activo", "fechaConvenio": "15/05/2026"}, {"n": 9, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre la Federación Sindical de comunidades interculturales de El Chore y el Gobierno Nacional sobre temas agrícolas.", "tipo": "Acuerdo escrito", "actorDemandante": "Federación Sindical de comunidades interculturales originarios productores agroforestales ecológico El Chore, San Juan Campo Víbora", "actorDemandado": "Gobierno Nacional", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 10, "institucion": "Ministerio de Educación", "descripcion": "Acuerdo entre la FDMERLP y el Ministerio de Educación: subsidio de zona, bono de gestión de aula, creación de ítems docentes, ascensos, permutas y jubilación para el magisterio rural de La Paz.", "tipo": "Sin detalle", "actorDemandante": "FDMERLP", "actorDemandado": "Ministerio de Educación", "estado": "activo", "fechaConvenio": "25/05/2026"}, {"n": 11, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre confederaciones de micro y pequeñas empresas y gremiales con Economía y Finanzas, Desarrollo Productivo, Gobierno, Impuestos Nacionales, ASFI y la Asamblea Legislativa.", "tipo": "Sin detalle", "actorDemandante": "Confederación Nacional de la Micro y Pequeña Empresa de Bolivia (CONAMYPE Bolivia) - Confederación Nacional de Gremiales, por Cuenta Propia y Multisectorial - Confederación Nacional de Trabajadores por Cuenta Propia - Federaciones departamentales y regionales (Micro y Pequeña Empresa) - Federación Boliviana de Carpinteros en Aluminio, Vidrio y", "actorDemandado": "Ministerio de Economía y Finanzas Públicas - Ministerio de Desarrollo Productivo - Ministerio de Gobierno - Impuestos Nacionales - Autoridad de Supervisión del Sistema Financiero (ASFI) - Asamblea Legislativa Plurinacional", "estado": "activo", "fechaConvenio": "04/06/2026"}, {"n": 12, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acuerdo para la liberación de áreas mineras y atención de trámites administrativos entre el Ministerio de Minería, AJAM, COMIBOL y FENCOMIN.", "tipo": "Sin detalle", "actorDemandante": "Fencomin R.L.", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "28/04/2026"}, {"n": 13, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acuerdo interinstitucional con FENCOMIN para atender el pliego de demandas del sector cooperativo minero.", "tipo": "Sin detalle", "actorDemandante": "Fencomin R.L.", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "14/05/2026"}, {"n": 14, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acuerdo con FEDECOMIN La Paz para atender demandas del sector cooperativista minero.", "tipo": "Sin detalle", "actorDemandante": "Fedecomin La Paz R.L.", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "16/05/2026"}, {"n": 15, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acta de acuerdos con el Sindicato de Trabajadores Mineros de Corocoro para el fortalecimiento de la Empresa Minera Corocoro.", "tipo": "Sin detalle", "actorDemandante": "Sindicato de Trabajadores Mineros de Corocoro", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "19/06/2026"}, {"n": 16, "institucion": "Ministerio de Gobierno", "descripcion": "Convenio de financiación con la Unión Europea para apoyar la estrategia contra el tráfico de drogas y el control de cultivos de coca (2021-2025).", "tipo": "Sin detalle", "actorDemandante": "Unión Europea", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "21/01/2021"}, {"n": 17, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo con la República del Paraguay para fortalecer la lucha contra la trata de personas y delitos conexos.", "tipo": "Sin detalle", "actorDemandante": "República del Paraguay", "actorDemandado": "Estado Plurinacional de Bolivia", "estado": "activo", "fechaConvenio": "01/01/2025"}, {"n": 18, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo de coordinación operativa y administrativa migratoria con la República de Chile.", "tipo": "Sin detalle", "actorDemandante": "República de Chile", "actorDemandado": "Estado Plurinacional de Bolivia", "estado": "activo", "fechaConvenio": "30/06/2023"}, {"n": 19, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo con la República del Perú para regularizar la situación migratoria y combatir delitos transnacionales.", "tipo": "Sin detalle", "actorDemandante": "República del Perú", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "30/06/2024"}, {"n": 20, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo con Naciones Unidas para implementar las recomendaciones de la Junta Internacional de Fiscalización de Estupefacientes.", "tipo": "Sin detalle", "actorDemandante": "Naciones Unidas", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "30/12/2015"}, {"n": 21, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre la Federación Tupac Katari y la Presidencia sobre la transición de EMPRELPAZ, calidad de combustibles y reunión con YPFB.", "tipo": "Acuerdo escrito", "actorDemandante": "Federación Departamental Única de Trabajadores Campesinos de La Paz Túpac Katari", "actorDemandado": "Ministerio de la Presidencia", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 22, "institucion": "Ministerio de Hidrocarburos y Energías", "descripcion": "Acuerdo con los alcaldes de Chulumani y Yanacachi para gestionar una reunión con Hidrocarburos, YPFB y ANH sobre distribución de combustibles e inspecciones.", "tipo": "Coordinación", "actorDemandante": "Alcaldes de Chulumani y Yanacachi", "actorDemandado": "Ministerio de Hidrocarburos y Energías - YPFB - ANH", "estado": "activo", "fechaConvenio": "25/06/2026"}, {"n": 23, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo con Fencomin para el incremento de cupos de material explosivo.", "tipo": "Acuerdo escrito", "actorDemandante": "Fencomin", "actorDemandado": "Ministerio de Defensa", "estado": "atendido", "fechaConvenio": "08/01/2026"}, {"n": 24, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo entre cooperativas mineras y el Ministerio de Defensa.", "tipo": "Acuerdo escrito", "actorDemandante": "Cooperativas mineras", "actorDemandado": "Ministerio de Defensa", "estado": "atendido", "fechaConvenio": "26/06/2026"}, {"n": 25, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo con Fencomin para la regularización de documentos de las cooperativas mineras.", "tipo": "Sin detalle", "actorDemandante": "Fencomin", "actorDemandado": "Ministerio de Defensa", "estado": "activo", "fechaConvenio": "14/04/2006"}];
+const convenios = [{"n": 1, "institucion": "Ministerio de Trabajo", "descripcion": "Acuerdo entre la Confederación de Trabajadores Fabriles y el Ministerio de Trabajo; puntos específicos no detallados.", "tipo": "Sin detalle", "actorDemandante": "CONFEDERACIÓN GENERAL DE TRABAJADORES FABRILES DE BOLIVIA", "actorDemandado": "MINISTERIO DE TRABAJO, EMPLEO Y PREVISIÓN SOCIAL", "estado": "activo", "fechaConvenio": "12/06/2026"}, {"n": 2, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo sobre límites territoriales, temas agrarios y áreas protegidas entre el Gobierno Municipal de Colomi y el Viceministerio de Tierras/Autonomías.", "tipo": "Acuerdo escrito", "actorDemandante": "Gobierno Municipal de Colomi", "actorDemandado": "Viceministerio de Tierras y del Viceministerio de Autonomías a través de la Dirección General de Organización Territorial", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 3, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo entre la COB y el Ministerio de Gobierno con compromisos a cumplir en un plazo determinado; tema no especificado.", "tipo": "Convenio de cooperación/financiación", "actorDemandante": "Central Obrera Boliviana", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "01/06/2026"}, {"n": 4, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo sobre integración vial departamental, reunión con el GADLP, fortalecimiento agrícola y desarrollo de La Paz.", "tipo": "Acuerdo escrito", "actorDemandante": "Central Obrera Boliviana", "actorDemandado": "Ministerio de la Presidencia", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 5, "institucion": "Ministerio de Educación", "descripcion": "Reunión para atender el pliego petitorio 2026 de la Confederación de Trabajadores de Educación Urbana de Bolivia (CTEUB).", "tipo": "Sin detalle", "actorDemandante": "CTEUB", "actorDemandado": "Ministerio de Educación", "estado": "activo", "fechaConvenio": "16/05/2026"}, {"n": 6, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo de resarcimiento de daños a familiares de víctimas del accidente aéreo del Hércules C-130.", "tipo": "Sin detalle", "actorDemandante": "Familiares de los fallecidos y heridos del accidente aereo del Hercules C 130", "actorDemandado": "Fuerza Aérea Boliviana", "estado": "atendido", "fechaConvenio": "09/03/2026"}, {"n": 7, "institucion": "Ministerio de la Presidencia", "descripcion": "Exposición de demandas de infraestructura vial, salud, educación y riego de la Provincia Inquisivi.", "tipo": "Acuerdo escrito", "actorDemandante": "Autoridades Municipales de la Provincia Inquisivi y dirigentes de las organizaciones solicales agrarias", "actorDemandado": "Ministerio de la Presidencia", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 8, "institucion": "Ministerio de Educación", "descripcion": "Reunión para atender el pliego petitorio 2026 de la Confederación de Maestros Rurales de Bolivia (CONMERB).", "tipo": "Sin detalle", "actorDemandante": "CONMERB", "actorDemandado": "Ministerio de Educación", "estado": "activo", "fechaConvenio": "15/05/2026"}, {"n": 9, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo sobre temas agrícolas y otros puntos con la Federación Sindical de comunidades interculturales EL CHORE.", "tipo": "Acuerdo escrito", "actorDemandante": "Federación Sindical de comunidades interculturales originarios productores agroforestales ecológico EL CHORE, San Juan Campo vibora", "actorDemandado": "Gobierno Nacional", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 10, "institucion": "Ministerio de Educación", "descripcion": "Reunión para atender el pliego petitorio 2026 de la Federación de Maestros de Educación Rural de La Paz (FDMERLP).", "tipo": "Sin detalle", "actorDemandante": "FDMERLP", "actorDemandado": "Ministerio de Educación", "estado": "activo", "fechaConvenio": "25/05/2026"}, {"n": 11, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre confederaciones de micro/pequeña empresa y gremiales con varias entidades estatales (Economía, Desarrollo Productivo, Gobierno, Impuestos, ASFI, Asamblea Legislativa); tema no especificado.", "tipo": "Sin detalle", "actorDemandante": "Confederación Nacional de la Micro y Pequeña Empresa de Bolivia (CONAMYPE Bolivia) - Confederación Nacional de Gremiales, por Cuenta Propia y Multisectorial - Confederación Nacional de Trabajadores por Cuenta Propia - ederaciones departamentales y regionales (Micro y Pequeña Empresa) - Federación Boliviana de Carpinteros en Aluminio, Vidrio y", "actorDemandado": "Ministerio de Economía y Finanzas Públicas - Ministerio de Desarrollo Productivo - Ministerio de Gobierno - Impuestos Nacionales - Autoridad de Supervisión del Sistema Financiero (ASFI) - Asamblea Legislativa Plurinacional", "estado": "activo", "fechaConvenio": "04/06/2026"}, {"n": 12, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acuerdo sobre liberación de áreas mineras y trámites de derechos mineros con FENCOMIN.", "tipo": "Sin detalle", "actorDemandante": "FENCOMIN RL ", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "28/04/2026"}, {"n": 13, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acuerdo para atender el pliego de demandas del sector cooperativo minero (FENCOMIN).", "tipo": "Sin detalle", "actorDemandante": "FENCOMIN RL ", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "14/05/2026"}, {"n": 14, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acuerdo para atender demandas del sector cooperativista minero (FEDECOMIN La Paz).", "tipo": "Sin detalle", "actorDemandante": "FEDECOMIN RL", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "16/05/2026"}, {"n": 15, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acuerdo para el fortalecimiento productivo, laboral y social de la Empresa Minera Corocoro.", "tipo": "Sin detalle", "actorDemandante": "Sindicato de Trabajadores Mineros de Corocoro", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "19/06/2026"}, {"n": 16, "institucion": "Ministerio de Gobierno", "descripcion": "Convenio de financiación con la Unión Europea para combatir el tráfico de drogas y controlar cultivos de coca (2021-2025).", "tipo": "Sin detalle", "actorDemandante": "UNIÓN EUROPEA", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "21/01/2021"}, {"n": 17, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo bilateral con Paraguay para fortalecer la lucha contra la trata de personas.", "tipo": "Sin detalle", "actorDemandante": "República del Paraguay", "actorDemandado": "Estado Plurinacional de Bolivia", "estado": "activo", "fechaConvenio": "01/01/2025"}, {"n": 18, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo de coordinación migratoria operativa y administrativa con Chile.", "tipo": "Sin detalle", "actorDemandante": "República de Chile", "actorDemandado": "Estado Plurinacional de Bolivia", "estado": "activo", "fechaConvenio": "30/06/2023"}, {"n": 19, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo con Perú para regularizar la situación migratoria y combatir delitos transnacionales.", "tipo": "Sin detalle", "actorDemandante": "República del Perú", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "30/06/2024"}, {"n": 20, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo con Naciones Unidas para implementar recomendaciones sobre fiscalización de estupefacientes.", "tipo": "Sin detalle", "actorDemandante": "Naciones Unidas", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "30/12/2015"}, {"n": 21, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo sobre transición de EMPRELPAZ, calidad de combustibles, accidente aéreo y reunión con YPFB.", "tipo": "Acuerdo escrito", "actorDemandante": "FEDERACION DEPARTAMENTAL UNICA DE TRABAJADORES  CAMPESINOS DE LA PAZ TUPAC KATARI", "actorDemandado": "PRESIDENCIA DEL ESTADO PLURINACIONAL DE BOLIVIA", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 22, "institucion": "Ministerio de Hidrocarburos y Energías", "descripcion": "Acuerdo para controlar la distribución de combustibles, acelerar trámites y reforzar inspecciones en Chulumani y Yanacachi.", "tipo": "Coordinación", "actorDemandante": "Alcaldes de Chulumani y Yanacachi", "actorDemandado": "Ministerio de Hidrocarburos, YPFB, ANH", "estado": "activo", "fechaConvenio": "25/06/2026"}, {"n": 23, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo con FENCOMIN para incrementar los cupos de material explosivo.", "tipo": "Acuerdo escrito", "actorDemandante": "FENCOMIN RL ", "actorDemandado": "Ministerio de Defensa", "estado": "atendido", "fechaConvenio": "08/01/2026"}, {"n": 24, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo entre cooperativas mineras y el Ministerio de Defensa; tema no especificado.", "tipo": "Acuerdo escrito", "actorDemandante": "Cooperativas mineras", "actorDemandado": "Ministerio de Defensa", "estado": "atendido", "fechaConvenio": "26/06/2026"}, {"n": 25, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo con FENCOMIN para la regularización de documentos de cooperativas mineras.", "tipo": "Sin detalle", "actorDemandante": "FENCOMIN RL ", "actorDemandado": "Ministerio de Defensa", "estado": "activo", "fechaConvenio": "14/04/2006"}, {"n": 26, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo de diálogo con la CIDOB en el marco del tratamiento de la Ley N.º 1720.", "tipo": "Acuerdo escrito", "actorDemandante": "Confederación de Pueblos Indígenas del Oriente, Chaco y Amazonía de Bolivia (CIDOB)", "actorDemandado": "Gobierno Nacional", "estado": "activo", "fechaConvenio": "01/07/2026"}, {"n": 27, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo sobre demandas de combustible y caminos con la Federación Agropecuaria de Caranavi.", "tipo": "Acuerdo escrito", "actorDemandante": "Federación Agropecuaria Provincial de Comunidades Interculturales y agraria de Caranavi", "actorDemandado": "Ministro de Gobierno, Viceministro de Régimen Interior, Viceministro de Autonomías, Viceministro de Justicia Indígena Originaria Campesina y Coordinación con Movimientos Sociales y Sociedad Civil, representantes de la Agencia Nacional de Hidrocarburos - ANH, Presidente Ejecutivo de la Administradora Boliviana de Carreteras - ABC", "estado": "activo", "fechaConvenio": "01/07/2026"}, {"n": 28, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo sobre gasolina, renta vitalicia, decretos y privatización con FEJUVE Sur de El Alto.", "tipo": "Acuerdo escrito", "actorDemandante": "FEJUVE SUR DE EL ALTO", "actorDemandado": "del MINISTRO  DE  LA PRESIDENCIA, MINISTRO DE GOBIERNO, MINISTRODE OBRAS PUBLICAS, COORDINADOR  GERENCIAL DE LA FPS, DIRECTOR EJECUTIVO DE LA FPS, DIRECTOR EJECUTIVO DE LA FNDR, DIRECTOR EJECUTIVO DE LA UPRE", "estado": "activo", "fechaConvenio": "01/07/2026"}, {"n": 29, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo sobre salud, educación, FPS e iluminación con FEJUVE Sur Distrito 8 Ventilla.", "tipo": "Acuerdo escrito", "actorDemandante": "FEJUVE SUR DISTRITO 8 SECTOR VENTILLA", "actorDemandado": "Gobierno Nacional", "estado": "activo", "fechaConvenio": "01/07/2026"}, {"n": 30, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo de diálogo y acercamiento con FEJUVE Única Contestataria El Alto.", "tipo": "Acuerdo escrito", "actorDemandante": "FEJUVE ÚNICA CONTESTATARIA EL ALTO", "actorDemandado": "Gobierno Nacional", "estado": "activo", "fechaConvenio": "01/07/2026"}, {"n": 31, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo para la continuidad de la gestión técnica, financiera y administrativa de proyectos municipales.", "tipo": "Acuerdo escrito", "actorDemandante": "Gobierno Autónomo Municipal de El", "actorDemandado": "Estado de nivel central", "estado": "activo", "fechaConvenio": "01/07/2026"}, {"n": 32, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre la COB y el Gobierno Central; tema no especificado.", "tipo": "Acuerdo escrito", "actorDemandante": "Central Obrera Boliviana", "actorDemandado": "GOBCEN-Gobierno Central.", "estado": "activo", "fechaConvenio": "19/06/2026"}, {"n": 33, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre FEDECOMIN La Paz y varios ministerios (Economía, Minería, Salud y Deportes); tema no especificado.", "tipo": "Acuerdo escrito", "actorDemandante": "FEDECOMIN RL", "actorDemandado": "Ministros de estado, Ministro  de Economía y Finanzas Públicas, mineria y metalurgia y salud y deprotes", "estado": "activo", "fechaConvenio": "01/07/2026"}, {"n": 34, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo de diálogo y acercamiento con la Central Obrera Regional El Alto y la Confederación de Gremiales.", "tipo": "Acuerdo escrito", "actorDemandante": "Central Obrera Boliviana", "actorDemandado": "Gobierno Nacional", "estado": "activo", "fechaConvenio": "01/07/2026"}, {"n": 35, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo para gestionar la liberación de detenidos por movilizaciones sociales.", "tipo": "Acuerdo escrito", "actorDemandante": "Central Obrera Boliviana", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "19/06/2026"}, {"n": 36, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo para mejorar la producción y el bienestar del Distrito Minero Huanuni.", "tipo": "Acuerdo escrito", "actorDemandante": "Sindicato Mixto de Trabajadores Mineros de Huanuni", "actorDemandado": "Gobierno central, Ministro de Gobierno, Ministro de Defensa, Ministro de Mineral . Presidente de COMIBOL, viceministro de Régimen Interior, Representante del Ministerio de Trabajo e Impuestos Nacionales", "estado": "activo", "fechaConvenio": "01/07/2026"}, {"n": 37, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo para impulsar proyectos y programas de desarrollo en la Provincia Aroma.", "tipo": "Acuerdo escrito", "actorDemandante": "Representantes Provincia Aroma", "actorDemandado": "Órgano Ejecutivo", "estado": "activo", "fechaConvenio": "01/07/2026"}, {"n": 38, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo de fortalecimiento institucional, operativo y normativo para el sector minero cooperativizado.", "tipo": "Acuerdo escrito", "actorDemandante": "FEDECOMIN RL", "actorDemandado": "Gobierno Nacional (Ministerios diversos)", "estado": "activo", "fechaConvenio": "01/07/2026"}, {"n": 39, "institucion": "Ministerio de Planificación del Desarrollo y Medio Ambiente", "descripcion": "Acuerdo sobre inspecciones, celeridad en trámites, plan de pagos y plazos de documentos técnicos con la F.S.U.T.C.P.", "tipo": "Sin detalle", "actorDemandante": "F.S.U.T.C.P.-FEDERACION SINDICAL UNICA DE TRABAJADORES CAMPESINOS DE PANDO", "actorDemandado": "ABT-Autoridad de Fiscalización y Control Social de Bosques y Tierra", "estado": "activo", "fechaConvenio": "08/06/2026"}];
 
 function poblarSelectores(){
   const instSet = [...new Set(convenios.map(c=>c.institucion))].sort();
