@@ -1,12 +1,576 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dash</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMAT · Dashboard Ejecutivo de Convenios y Acuerdos</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{
+    --verde-oscuro:#1a4d3e;
+    --verde-profundo:#0f3329;
+    --dorado:#d4a574;
+    --turquesa-1:#0e7c86;
+    --turquesa-2:#14a4a0;
+    --gris-fondo:#f4f6f5;
+    --gris-texto:#3a4440;
+    --blanco:#ffffff;
+    --rojo-alerta:#b3452f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:var(--gris-fondo);
+    color:var(--gris-texto);
+    padding:24px;
+  }
+  .contenedor{ max-width:1300px; margin:0 auto; }
+
+  /* HEADER */
+  header{
+    background:linear-gradient(120deg, var(--verde-oscuro) 0%, var(--verde-profundo) 100%);
+    border-radius:14px;
+    padding:26px 32px;
+    color:var(--blanco);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 18px rgba(15,51,41,0.25);
+    margin-bottom:22px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute; right:-60px; top:-60px;
+    width:220px; height:220px; border-radius:50%;
+    background:rgba(212,165,116,0.12);
+  }
+  .titulo-bloque .eyebrow{
+    font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--dorado); font-weight:600; margin-bottom:6px;
+  }
+  .titulo-bloque h1{ font-size:24px; font-weight:700; letter-spacing:.3px; }
+  .titulo-bloque p{ font-size:13px; color:#cfe3da; margin-top:4px; }
+  .btn-exportar{
+    background:var(--dorado);
+    color:var(--verde-profundo);
+    border:none;
+    padding:11px 20px;
+    border-radius:8px;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+    z-index:1;
+  }
+  .btn-exportar:hover{ transform:translateY(-2px); box-shadow:0 6px 14px rgba(212,165,116,0.4); }
+
+  /* AVISO DATASET DE PRUEBA */
+  .aviso{
+    background:#fff8ee;
+    border:1px solid #eddcb8;
+    color:#8a6425;
+    border-radius:10px;
+    padding:12px 18px;
+    font-size:13px;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .aviso b{ color:#6b4b16; }
+
+  /* KPI GRID */
+  .kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+    margin-bottom:16px;
+  }
+  .kpi-card{
+    position:relative;
+    border-radius:14px;
+    padding:20px 20px 18px;
+    color:var(--blanco);
+    overflow:hidden;
+    min-height:118px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.12);
+  }
+  .kpi-top{ background:linear-gradient(135deg, var(--turquesa-2) 0%, var(--turquesa-1) 100%); }
+  .kpi-bottom{ background:linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde-profundo) 100%); }
+  .kpi-card svg.deco{ position:absolute; top:0; right:0; opacity:.5; }
+  .kpi-icono{
+    width:38px; height:38px; border-radius:10px;
+    background:rgba(255,255,255,0.18);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:10px;
+  }
+  .kpi-valor{ font-size:28px; font-weight:800; line-height:1.05; }
+  .kpi-etiqueta{ font-size:12.5px; margin-top:4px; color:rgba(255,255,255,0.9); font-weight:500; }
+  .kpi-sub{ font-size:11px; margin-top:5px; color:rgba(255,255,255,0.72); }
+
+  /* CHARTS GRID */
+  .charts-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:22px;
+  }
+  .chart-card{
+    background:var(--blanco);
+    border-radius:14px;
+    padding:20px 20px 10px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.07);
+    border:1px solid #e7ece9;
+  }
+  .chart-card h3{
+    font-size:14.5px; color:var(--verde-profundo); font-weight:700;
+    margin-bottom:2px;
+  }
+  .chart-card .chart-sub{ font-size:11.5px; color:#7c8b85; margin-bottom:10px; }
+  .chart-wrap{ position:relative; height:290px; }
+
+  /* SEGMENTADOR */
+  .filtros{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-end;
+    gap:14px;
+    margin:14px 0 6px;
+    padding:16px;
+    background:#f7f9f8;
+    border:1px solid #e7ece9;
+    border-radius:10px;
+  }
+  .filtro-campo{ display:flex; flex-direction:column; gap:5px; min-width:200px; }
+  .filtro-buscar{ flex:1; min-width:220px; }
+  .filtro-campo label{
+    font-size:11.5px; font-weight:700; color:var(--verde-profundo);
+    text-transform:uppercase; letter-spacing:.4px;
+  }
+  .filtro-campo select, .filtro-campo input{
+    padding:9px 12px;
+    border-radius:8px;
+    border:1px solid #d3dcd8;
+    font-size:13px;
+    font-family:inherit;
+    color:var(--gris-texto);
+    background:var(--blanco);
+  }
+  .filtro-campo select:focus, .filtro-campo input:focus{
+    outline:2px solid var(--turquesa-2);
+    outline-offset:1px;
+    border-color:var(--turquesa-2);
+  }
+  .btn-limpiar{
+    padding:9px 16px;
+    border-radius:8px;
+    border:1px solid var(--verde-oscuro);
+    background:var(--blanco);
+    color:var(--verde-oscuro);
+    font-weight:700;
+    font-size:12.5px;
+    cursor:pointer;
+    height:38px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .btn-limpiar:hover{ background:var(--verde-oscuro); color:var(--blanco); }
+
+  .contador-resultados{
+    font-size:12px; color:#7c8b85; margin:12px 2px 8px; font-weight:600;
+  }
+
+  .tabla-wrap{ overflow-x:auto; border:1px solid #e7ece9; border-radius:10px; }
+  table#tablaConvenios{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  table#tablaConvenios thead th{
+    background:var(--verde-oscuro);
+    color:#fff;
+    text-align:left;
+    padding:11px 12px;
+    font-weight:700;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.3px;
+    position:sticky; top:0;
+  }
+  table#tablaConvenios tbody td{
+    padding:10px 12px;
+    border-bottom:1px solid #eef2f0;
+    vertical-align:top;
+    color:var(--gris-texto);
+  }
+  table#tablaConvenios tbody tr:nth-child(even){ background:#fafcfb; }
+  table#tablaConvenios tbody tr:hover{ background:#eef7f5; }
+  td.col-n{ font-weight:700; color:var(--verde-profundo); width:34px; }
+  td.col-institucion{ font-weight:600; color:var(--verde-profundo); white-space:nowrap; }
+  td.col-descripcion{ min-width:280px; line-height:1.4; }
+  td.col-tipo{ white-space:nowrap; }
+  td.col-fecha{ white-space:nowrap; }
+  .badge-estado{
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:700;
+    text-transform:capitalize;
+  }
+  .badge-activo{ background:#e2f5f0; color:var(--turquesa-1); }
+  .badge-atendido{ background:#fbeee2; color:var(--dorado); background-color:#f6e4cd; color:#8a5a20; }
+  .sin-resultados{ padding:26px; text-align:center; color:#94a19c; font-size:13px; }
+
+  footer{
+    margin-top:26px;
+    text-align:center;
+    font-size:11.5px;
+    color:#7c8b85;
+    padding:14px 0 4px;
+  }
+  footer b{ color:var(--verde-profundo); }
+
+  @media (max-width:900px){
+    .kpi-grid{ grid-template-columns:1fr; }
+    .charts-grid{ grid-template-columns:1fr; }
+    header{ flex-direction:column; align-items:flex-start; gap:14px; }
+  }
+</style>
 </head>
 <body>
-    <h1>En construccion</h1>
-    
+<div class="contenedor" id="dashboard-completo">
+
+  <header>
+    <div class="titulo-bloque">
+      <div class="eyebrow">CENGOB · Centro de Gobierno</div>
+      <h1>Dashboard Ejecutivo SIMAT — Convenios y Acuerdos</h1>
+      <p>Sistema de Monitoreo de Acuerdos y Convenios · Reporte de estado por institución</p>
+    </div>
+    <button class="btn-exportar" onclick="exportarPDF()">⭳ Exportar PDF</button>
+  </header>
+
+  <div class="aviso">
+    ⚠️ <div><b>Dataset de prueba:</b> este reporte se generó con una muestra de 25 registros del SIMAT (carga del 30 jun – 1 jul 2026) para validar el diseño del dashboard. Las cifras se actualizarán cuando se disponga del corte oficial completo.</div>
+  </div>
+
+  <!-- FILA 1 KPI: GENERALES -->
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-top">
+      <svg class="deco" width="90" height="90" viewBox="0 0 90 90"><circle cx="90" cy="0" r="70" fill="rgba(255,255,255,0.08)"/></svg>
+      <div class="kpi-icono">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12h6M9 16h6M9 8h6M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg>
+      </div>
+      <div class="kpi-valor">25</div>
+      <div class="kpi-etiqueta">Total de Convenios / Acuerdos</div>
+      <div class="kpi-sub">Registrados en SIMAT</div>
+    </div>
+    <div class="kpi-card kpi-top">
+      <svg class="deco" width="90" height="90" viewBox="0 0 90 90"><circle cx="90" cy="0" r="70" fill="rgba(255,255,255,0.08)"/></svg>
+      <div class="kpi-icono">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+      </div>
+      <div class="kpi-valor">88,0%</div>
+      <div class="kpi-etiqueta">% Convenios en Estado Activo</div>
+      <div class="kpi-sub">22 de 25 convenios</div>
+    </div>
+    <div class="kpi-card kpi-top">
+      <svg class="deco" width="90" height="90" viewBox="0 0 90 90"><circle cx="90" cy="0" r="70" fill="rgba(255,255,255,0.08)"/></svg>
+      <div class="kpi-icono">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1"/></svg>
+      </div>
+      <div class="kpi-valor">7</div>
+      <div class="kpi-etiqueta">Instituciones Responsables Involucradas</div>
+      <div class="kpi-sub">Ministerios con convenios registrados</div>
+    </div>
+  </div>
+
+  <!-- FILA 2 KPI: DETALLE / CALIDAD DE DATO -->
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-bottom">
+      <svg class="deco" width="90" height="90" viewBox="0 0 90 90"><circle cx="90" cy="0" r="70" fill="rgba(255,255,255,0.06)"/></svg>
+      <div class="kpi-icono">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 8v4l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+      </div>
+      <div class="kpi-valor">12,0%</div>
+      <div class="kpi-etiqueta">% Convenios en Estado Atendido</div>
+      <div class="kpi-sub">3 de 25 convenios (100% Min. de Defensa)</div>
+    </div>
+    <div class="kpi-card kpi-bottom">
+      <svg class="deco" width="90" height="90" viewBox="0 0 90 90"><circle cx="90" cy="0" r="70" fill="rgba(255,255,255,0.06)"/></svg>
+      <div class="kpi-icono">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M16 3v4M8 3v4M3 9h18M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg>
+      </div>
+      <div class="kpi-valor">36,0%</div>
+      <div class="kpi-etiqueta">% con Fecha de Firma Registrada</div>
+      <div class="kpi-sub">9 de 25 convenios</div>
+    </div>
+    <div class="kpi-card kpi-bottom">
+      <svg class="deco" width="90" height="90" viewBox="0 0 90 90"><circle cx="90" cy="0" r="70" fill="rgba(255,255,255,0.06)"/></svg>
+      <div class="kpi-icono">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21c-4-4.5-7-8-7-11a7 7 0 0 1 14 0c0 3-3 6.5-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+      </div>
+      <div class="kpi-valor">36,0%</div>
+      <div class="kpi-etiqueta">% con Lugar de Firma Registrado</div>
+      <div class="kpi-sub">9 de 25 convenios</div>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Convenios por Institución Responsable</h3>
+      <div class="chart-sub">Cantidad de convenios/acuerdos a cargo de cada ministerio</div>
+      <div class="chart-wrap"><canvas id="chartInstitucion"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Distribución por Estado</h3>
+      <div class="chart-sub">Participación de convenios activos vs. atendidos</div>
+      <div class="chart-wrap"><canvas id="chartEstado"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Convenios por Tipo</h3>
+      <div class="chart-sub">Clasificación según tipo de convenio/acuerdo (categorías normalizadas)</div>
+      <div class="chart-wrap"><canvas id="chartTipo"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h3>Institución vs. Estado</h3>
+      <div class="chart-sub">Composición activo/atendido por institución responsable</div>
+      <div class="chart-wrap"><canvas id="chartInstEstado"></canvas></div>
+    </div>
+  </div>
+
+  <!-- SEGMENTADOR / DETALLE -->
+  <div class="chart-card" style="margin-top:18px;">
+    <h3>Segmentador de Convenios</h3>
+    <div class="chart-sub">Filtra por institución responsable y estado para ver el detalle y la descripción de cada convenio</div>
+
+    <div class="filtros">
+      <div class="filtro-campo">
+        <label for="filtroInstitucion">Institución responsable</label>
+        <select id="filtroInstitucion" onchange="aplicarFiltros()">
+          <option value="todos">Todas las instituciones</option>
+        </select>
+      </div>
+      <div class="filtro-campo">
+        <label for="filtroEstado">Estado del convenio</label>
+        <select id="filtroEstado" onchange="aplicarFiltros()">
+          <option value="todos">Todos los estados</option>
+        </select>
+      </div>
+      <div class="filtro-campo filtro-buscar">
+        <label for="filtroBusqueda">Buscar en descripción</label>
+        <input type="text" id="filtroBusqueda" placeholder="Ej: minería, migratorio, coca..." oninput="aplicarFiltros()">
+      </div>
+      <button class="btn-limpiar" onclick="limpiarFiltros()">Limpiar filtros</button>
+    </div>
+
+    <div class="contador-resultados" id="contadorResultados"></div>
+
+    <div class="tabla-wrap">
+      <table id="tablaConvenios">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Institución Responsable</th>
+            <th>Descripción del Convenio / Acuerdo</th>
+            <th>Tipo</th>
+            <th>Estado</th>
+            <th>Fecha Convenio</th>
+          </tr>
+        </thead>
+        <tbody id="tablaConveniosBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    Fuente: SIMAT — Sistema de Monitoreo de Acuerdos y Convenios · Muestra cargada 30 jun – 1 jul 2026 (25 registros) ·
+    <b>CENGOB</b> — Centro de Gobierno, Bolivia
+  </footer>
+</div>
+
+<script>
+const paleta = {
+  turquesa:'#14a4a0', turquesaOsc:'#0e7c86',
+  verde:'#1a4d3e', verdeProf:'#0f3329',
+  dorado:'#d4a574', rojo:'#b3452f',
+  gris:'#93a39c'
+};
+
+const fmtPct = v => v.toLocaleString('es-BO',{minimumFractionDigits:1,maximumFractionDigits:1}) + '%';
+
+// 1. Convenios por Institución
+new Chart(document.getElementById('chartInstitucion'), {
+  type:'bar',
+  data:{
+    labels:['Min. de la Presidencia','Min. de Gobierno','Min. de Defensa','Min. de Minería y Metalurgia','Min. de Educación','Min. de Trabajo','Min. de Hidrocarburos y Energías'],
+    datasets:[{
+      label:'Convenios',
+      data:[6,6,4,4,3,1,1],
+      backgroundColor:paleta.turquesaOsc,
+      borderRadius:5,
+      maxBarThickness:26
+    }]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false},
+      tooltip:{ callbacks:{ label:c=>` ${c.parsed.x} convenio(s)` } } },
+    scales:{ x:{ beginAtZero:true, ticks:{ stepSize:1, precision:0 }, grid:{color:'#eef2f0'} },
+             y:{ grid:{display:false}, ticks:{ font:{size:11} } } }
+  }
+});
+
+// 2. Distribución por estado (donut)
+new Chart(document.getElementById('chartEstado'), {
+  type:'doughnut',
+  data:{
+    labels:['Activo','Atendido'],
+    datasets:[{
+      data:[22,3],
+      backgroundColor:[paleta.turquesa, paleta.dorado],
+      borderWidth:2, borderColor:'#fff'
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    cutout:'62%',
+    plugins:{
+      legend:{ position:'bottom', labels:{ boxWidth:12, font:{size:12} } },
+      tooltip:{ callbacks:{ label:c=>` ${c.label}: ${c.parsed} (${fmtPct(c.parsed/25*100)})` } }
+    }
+  }
+});
+
+// 3. Convenios por Tipo
+new Chart(document.getElementById('chartTipo'), {
+  type:'bar',
+  data:{
+    labels:['Sin detalle','Acuerdo escrito','Convenio de cooperación/financiación','Coordinación'],
+    datasets:[{
+      label:'Convenios',
+      data:[16,7,1,1],
+      backgroundColor:[paleta.gris, paleta.verde, paleta.dorado, paleta.turquesaOsc],
+      borderRadius:5,
+      maxBarThickness:44
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false},
+      tooltip:{ callbacks:{ label:c=>` ${c.parsed.y} convenio(s)` } } },
+    scales:{ y:{ beginAtZero:true, ticks:{ stepSize:2, precision:0 }, grid:{color:'#eef2f0'} },
+             x:{ grid:{display:false}, ticks:{ font:{size:10.5} } } }
+  }
+});
+
+// 4. Institución x Estado (stacked)
+new Chart(document.getElementById('chartInstEstado'), {
+  type:'bar',
+  data:{
+    labels:['Presidencia','Gobierno','Defensa','Minería y Met.','Educación','Trabajo','Hidrocarburos'],
+    datasets:[
+      { label:'Activo', data:[6,6,1,4,3,1,1], backgroundColor:paleta.turquesa, borderRadius:4 },
+      { label:'Atendido', data:[0,0,3,0,0,0,0], backgroundColor:paleta.dorado, borderRadius:4 }
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ position:'bottom', labels:{boxWidth:12, font:{size:12}} } },
+    scales:{
+      x:{ stacked:true, grid:{display:false}, ticks:{font:{size:10.5}} },
+      y:{ stacked:true, beginAtZero:true, ticks:{stepSize:2, precision:0}, grid:{color:'#eef2f0'} }
+    }
+  }
+});
+
+
+// --- Datos completos de convenios (segmentador) ---
+const convenios = [{"n": 1, "institucion": "Ministerio de Trabajo", "descripcion": "Acuerdo entre la Confederación General de Trabajadores Fabriles de Bolivia y el Ministerio de Trabajo, Empleo y Previsión Social.", "tipo": "Sin detalle", "actorDemandante": "Confederación General de Trabajadores Fabriles de Bolivia", "actorDemandado": "Ministerio de Trabajo, Empleo y Previsión Social", "estado": "activo", "fechaConvenio": "12/06/2026"}, {"n": 2, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre el Gobierno Municipal de Colomi y el Viceministerio de Tierras y Autonomías sobre límites territoriales, temas agrarios y áreas protegidas.", "tipo": "Acuerdo escrito", "actorDemandante": "Gobierno Municipal de Colomi", "actorDemandado": "Viceministerio de Tierras - Viceministerio de Autonomías (Dirección General de Organización Territorial)", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 3, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo entre la COB y el Ministerio de Gobierno con compromisos a cumplir en un plazo determinado.", "tipo": "Convenio de cooperación/financiación", "actorDemandante": "COB - Central Obrera Boliviana", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "01/06/2026"}, {"n": 4, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre la Comunidad Agrícola Cayimbaya (Sector Illimani) y el Ministerio de la Presidencia sobre integración vial, reunión con el GADLP, fortalecimiento agrícola y desarrollo de La Paz.", "tipo": "Acuerdo escrito", "actorDemandante": "Representantes de la Comunidad Agrícola y Andina Cayimbaya (Sector Illimani) - Central Agraria", "actorDemandado": "Ministerio de la Presidencia", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 5, "institucion": "Ministerio de Educación", "descripcion": "Acuerdo entre la CTEUB y el Ministerio de Educación: mayor presupuesto y horas/ítems docentes, no a la descentralización, respeto al Escalafón, incremento salarial, nueva ley de educación, revisión de decretos, ascensos de categoría y jubilación digna.", "tipo": "Sin detalle", "actorDemandante": "CTEUB", "actorDemandado": "Ministerio de Educación", "estado": "activo", "fechaConvenio": "16/05/2026"}, {"n": 6, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo entre familiares de las víctimas del accidente aéreo del Hercules C-130 y la FAB para el resarcimiento de daños.", "tipo": "Sin detalle", "actorDemandante": "Familiares de los fallecidos y heridos del accidente aéreo del Hercules C-130", "actorDemandado": "Fuerza Aérea Boliviana", "estado": "atendido", "fechaConvenio": "09/03/2026"}, {"n": 7, "institucion": "Ministerio de la Presidencia", "descripcion": "Reunión con autoridades municipales sobre demandas de infraestructura vial, salud, educación y sistemas de riego.", "tipo": "Acuerdo escrito", "actorDemandante": "Autoridades municipales de la Provincia Inquisivi y dirigentes de organizaciones sociales agrarias", "actorDemandado": "Ministerio de la Presidencia", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 8, "institucion": "Ministerio de Educación", "descripcion": "Acuerdo entre la CONMERB y el Ministerio de Educación: fuero sindical, subsidio de zona, bono de gestión educativa, creación de ítems docentes, salario diferenciado y mesas técnicas de trabajo.", "tipo": "Sin detalle", "actorDemandante": "CONMERB", "actorDemandado": "Ministerio de Educación", "estado": "activo", "fechaConvenio": "15/05/2026"}, {"n": 9, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre la Federación Sindical de comunidades interculturales de El Chore y el Gobierno Nacional sobre temas agrícolas.", "tipo": "Acuerdo escrito", "actorDemandante": "Federación Sindical de comunidades interculturales originarios productores agroforestales ecológico El Chore, San Juan Campo Víbora", "actorDemandado": "Gobierno Nacional", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 10, "institucion": "Ministerio de Educación", "descripcion": "Acuerdo entre la FDMERLP y el Ministerio de Educación: subsidio de zona, bono de gestión de aula, creación de ítems docentes, ascensos, permutas y jubilación para el magisterio rural de La Paz.", "tipo": "Sin detalle", "actorDemandante": "FDMERLP", "actorDemandado": "Ministerio de Educación", "estado": "activo", "fechaConvenio": "25/05/2026"}, {"n": 11, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre confederaciones de micro y pequeñas empresas y gremiales con Economía y Finanzas, Desarrollo Productivo, Gobierno, Impuestos Nacionales, ASFI y la Asamblea Legislativa.", "tipo": "Sin detalle", "actorDemandante": "Confederación Nacional de la Micro y Pequeña Empresa de Bolivia (CONAMYPE Bolivia) - Confederación Nacional de Gremiales, por Cuenta Propia y Multisectorial - Confederación Nacional de Trabajadores por Cuenta Propia - Federaciones departamentales y regionales (Micro y Pequeña Empresa) - Federación Boliviana de Carpinteros en Aluminio, Vidrio y", "actorDemandado": "Ministerio de Economía y Finanzas Públicas - Ministerio de Desarrollo Productivo - Ministerio de Gobierno - Impuestos Nacionales - Autoridad de Supervisión del Sistema Financiero (ASFI) - Asamblea Legislativa Plurinacional", "estado": "activo", "fechaConvenio": "04/06/2026"}, {"n": 12, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acuerdo para la liberación de áreas mineras y atención de trámites administrativos entre el Ministerio de Minería, AJAM, COMIBOL y FENCOMIN.", "tipo": "Sin detalle", "actorDemandante": "Fencomin R.L.", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "28/04/2026"}, {"n": 13, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acuerdo interinstitucional con FENCOMIN para atender el pliego de demandas del sector cooperativo minero.", "tipo": "Sin detalle", "actorDemandante": "Fencomin R.L.", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "14/05/2026"}, {"n": 14, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acuerdo con FEDECOMIN La Paz para atender demandas del sector cooperativista minero.", "tipo": "Sin detalle", "actorDemandante": "Fedecomin La Paz R.L.", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "16/05/2026"}, {"n": 15, "institucion": "Ministerio de Minería y Metalurgia", "descripcion": "Acta de acuerdos con el Sindicato de Trabajadores Mineros de Corocoro para el fortalecimiento de la Empresa Minera Corocoro.", "tipo": "Sin detalle", "actorDemandante": "Sindicato de Trabajadores Mineros de Corocoro", "actorDemandado": "Ministerio de Minería y Metalurgia", "estado": "activo", "fechaConvenio": "19/06/2026"}, {"n": 16, "institucion": "Ministerio de Gobierno", "descripcion": "Convenio de financiación con la Unión Europea para apoyar la estrategia contra el tráfico de drogas y el control de cultivos de coca (2021-2025).", "tipo": "Sin detalle", "actorDemandante": "Unión Europea", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "21/01/2021"}, {"n": 17, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo con la República del Paraguay para fortalecer la lucha contra la trata de personas y delitos conexos.", "tipo": "Sin detalle", "actorDemandante": "República del Paraguay", "actorDemandado": "Estado Plurinacional de Bolivia", "estado": "activo", "fechaConvenio": "01/01/2025"}, {"n": 18, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo de coordinación operativa y administrativa migratoria con la República de Chile.", "tipo": "Sin detalle", "actorDemandante": "República de Chile", "actorDemandado": "Estado Plurinacional de Bolivia", "estado": "activo", "fechaConvenio": "30/06/2023"}, {"n": 19, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo con la República del Perú para regularizar la situación migratoria y combatir delitos transnacionales.", "tipo": "Sin detalle", "actorDemandante": "República del Perú", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "30/06/2024"}, {"n": 20, "institucion": "Ministerio de Gobierno", "descripcion": "Acuerdo con Naciones Unidas para implementar las recomendaciones de la Junta Internacional de Fiscalización de Estupefacientes.", "tipo": "Sin detalle", "actorDemandante": "Naciones Unidas", "actorDemandado": "Ministerio de Gobierno", "estado": "activo", "fechaConvenio": "30/12/2015"}, {"n": 21, "institucion": "Ministerio de la Presidencia", "descripcion": "Acuerdo entre la Federación Tupac Katari y la Presidencia sobre la transición de EMPRELPAZ, calidad de combustibles y reunión con YPFB.", "tipo": "Acuerdo escrito", "actorDemandante": "Federación Departamental Única de Trabajadores Campesinos de La Paz Túpac Katari", "actorDemandado": "Ministerio de la Presidencia", "estado": "activo", "fechaConvenio": "30/06/2026"}, {"n": 22, "institucion": "Ministerio de Hidrocarburos y Energías", "descripcion": "Acuerdo con los alcaldes de Chulumani y Yanacachi para gestionar una reunión con Hidrocarburos, YPFB y ANH sobre distribución de combustibles e inspecciones.", "tipo": "Coordinación", "actorDemandante": "Alcaldes de Chulumani y Yanacachi", "actorDemandado": "Ministerio de Hidrocarburos y Energías - YPFB - ANH", "estado": "activo", "fechaConvenio": "25/06/2026"}, {"n": 23, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo con Fencomin para el incremento de cupos de material explosivo.", "tipo": "Acuerdo escrito", "actorDemandante": "Fencomin", "actorDemandado": "Ministerio de Defensa", "estado": "atendido", "fechaConvenio": "08/01/2026"}, {"n": 24, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo entre cooperativas mineras y el Ministerio de Defensa.", "tipo": "Acuerdo escrito", "actorDemandante": "Cooperativas mineras", "actorDemandado": "Ministerio de Defensa", "estado": "atendido", "fechaConvenio": "26/06/2026"}, {"n": 25, "institucion": "Ministerio de Defensa", "descripcion": "Acuerdo con Fencomin para la regularización de documentos de las cooperativas mineras.", "tipo": "Sin detalle", "actorDemandante": "Fencomin", "actorDemandado": "Ministerio de Defensa", "estado": "activo", "fechaConvenio": "14/04/2006"}];
+
+function poblarSelectores(){
+  const instSet = [...new Set(convenios.map(c=>c.institucion))].sort();
+  const estSet = [...new Set(convenios.map(c=>c.estado))].sort();
+  const selInst = document.getElementById('filtroInstitucion');
+  const selEst = document.getElementById('filtroEstado');
+  instSet.forEach(i=>{
+    const op = document.createElement('option');
+    op.value = i; op.textContent = i;
+    selInst.appendChild(op);
+  });
+  estSet.forEach(e=>{
+    const op = document.createElement('option');
+    op.value = e; op.textContent = e.charAt(0).toUpperCase()+e.slice(1);
+    selEst.appendChild(op);
+  });
+}
+
+function renderTabla(lista){
+  const tbody = document.getElementById('tablaConveniosBody');
+  const contador = document.getElementById('contadorResultados');
+  tbody.innerHTML = '';
+  contador.textContent = `Mostrando ${lista.length} de ${convenios.length} convenio(s)`;
+
+  if(lista.length === 0){
+    tbody.innerHTML = '<tr><td colspan="6"><div class="sin-resultados">No se encontraron convenios con los filtros seleccionados.</div></td></tr>';
+    return;
+  }
+
+  lista.forEach(c=>{
+    const tr = document.createElement('tr');
+    const badgeClase = c.estado === 'activo' ? 'badge-activo' : 'badge-atendido';
+    tr.innerHTML = `
+      <td class="col-n">${c.n}</td>
+      <td class="col-institucion">${c.institucion}</td>
+      <td class="col-descripcion">${c.descripcion}</td>
+      <td class="col-tipo">${c.tipo}</td>
+      <td><span class="badge-estado ${badgeClase}">${c.estado}</span></td>
+      <td class="col-fecha">${c.fechaConvenio}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function aplicarFiltros(){
+  const inst = document.getElementById('filtroInstitucion').value;
+  const est = document.getElementById('filtroEstado').value;
+  const texto = document.getElementById('filtroBusqueda').value.trim().toLowerCase();
+
+  const filtrado = convenios.filter(c=>{
+    const okInst = inst === 'todos' || c.institucion === inst;
+    const okEst = est === 'todos' || c.estado === est;
+    const okTexto = texto === '' || c.descripcion.toLowerCase().includes(texto) ||
+                    c.actorDemandante.toLowerCase().includes(texto) ||
+                    c.actorDemandado.toLowerCase().includes(texto);
+    return okInst && okEst && okTexto;
+  });
+  renderTabla(filtrado);
+}
+
+function limpiarFiltros(){
+  document.getElementById('filtroInstitucion').value = 'todos';
+  document.getElementById('filtroEstado').value = 'todos';
+  document.getElementById('filtroBusqueda').value = '';
+  aplicarFiltros();
+}
+
+poblarSelectores();
+renderTabla(convenios);
+
+function exportarPDF(){
+  const el = document.getElementById('dashboard-completo');
+  html2canvas(el, {scale:2, backgroundColor:'#f4f6f5'}).then(canvas=>{
+    const img = canvas.toDataURL('image/png');
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF('p','mm','a4');
+    const w = pdf.internal.pageSize.getWidth();
+    const h = canvas.height * w / canvas.width;
+    pdf.addImage(img,'PNG',0,0,w,h);
+    pdf.save('Dashboard_SIMAT_Convenios.pdf');
+  });
+}
+</script>
 </body>
 </html>
